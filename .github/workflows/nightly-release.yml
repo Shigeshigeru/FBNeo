@@ -38,6 +38,13 @@ env:
     LINUX_SDL1_X86_64_ARTIFACT: linux-sdl1-x86_64
     LINUX_SDL1_X86_64_ARTIFACT_PATH: linux-sdl1-x86_64.txt
     LINUX_SDL1_X86_64_ARCHIVE_ARTIFACT: linux-sdl1-x86_64-archive
+
+  LINUX_QT6_X86_64_ARTIFACT: linux-qt6-x86_64
+  LINUX_QT6_X86_64_ARTIFACT_PATH: linux-qt6-x86_64.txt
+  LINUX_QT6_X86_64_ARCHIVE_ARTIFACT: linux-qt6-x86_64-archive
+  LINUX_QT6_ARM64_ARTIFACT: linux-qt6-arm64
+  LINUX_QT6_ARM64_ARTIFACT_PATH: linux-qt6-arm64.txt
+  LINUX_QT6_ARM64_ARCHIVE_ARTIFACT: linux-qt6-arm64-archive
 #    MACOS_X86_64_ARTIFACT: macos-x86_64
 #    MACOS_X86_64_ARTIFACT_PATH: macos-x86_64.txt
 #    MACOS_X86_64_ARCHIVE_ARTIFACT: macos-x86_64-archive
@@ -430,6 +437,44 @@ jobs:
           path: ${{ steps.create_linux_sdl1_x86_64_archive.outputs.archive_file }}
           retention-days: 1
 
+  build_linux_qt6_x86_64:
+    name: Build (Linux Qt6 x86_64)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    defaults:
+      run:
+        shell: bash {0}
+    steps:
+      - name: Install dependencies
+        run: |
+          sudo apt-get -y update
+          sudo apt-get -y install meson ninja-build qt6-base-dev libsdl3-dev
+      - name: Clone
+        uses: actions/checkout@v7
+      - name: Build
+        id: create_linux_qt6_x86_64_archive
+        run: |
+          set -e
+          meson setup build-qt -Dfrontend=qt --buildtype=release
+          meson compile -C build-qt
+          archive_file="${{ env.LINUX_QT6_X86_64_ARTIFACT }}.zip"
+          echo "archive_file=${archive_file}" >> $GITHUB_OUTPUT
+          zip --junk-paths "${archive_file}" build-qt/fbneo src/license.txt fbahelpfilesrc/fbneo.chm whatsnew.html
+      - name: Create Archive Path
+        run: |
+          echo archive_path= '${{ steps.create_linux_qt6_x86_64_archive.outputs.archive_file }}' > $LINUX_QT6_X86_64_ARTIFACT_PATH
+      - name: Upload Archive Path
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.LINUX_QT6_X86_64_ARTIFACT }}
+          path: ${{ env.LINUX_QT6_X86_64_ARTIFACT_PATH }}
+          retention-days: 1
+      - name: Upload Archive as Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.LINUX_QT6_X86_64_ARCHIVE_ARTIFACT }}
+          path: ${{ steps.create_linux_qt6_x86_64_archive.outputs.archive_file }}
+          retention-days: 1
 #  build_macos_x86_64:
 #    name: Build (MacOS x86_64)
 #    runs-on: macos-13 # Required version for x86_64
