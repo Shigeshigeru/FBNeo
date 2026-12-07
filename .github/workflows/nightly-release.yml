@@ -12,41 +12,53 @@ env:
   RELEASE_BODY_ARTIFACT: release-body
   RELEASE_BODY_ARTIFACT_PATH: release-body.txt
   RELEASE_BODY_ARCHIVE_ARTIFACT: release-body-archive
+
   WINDOWS_X86_64_ARTIFACT: windows-x86_64
   WINDOWS_X86_64_ARTIFACT_PATH: windows-x86_64.txt
   WINDOWS_X86_64_ARCHIVE_ARTIFACT: windows-x86_64-archive
+
   WINDOWS_X86_64_DEBUG_ARTIFACT: windows-x86_64-debug
   WINDOWS_X86_64_DEBUG_ARTIFACT_PATH: windows-x86_64-debug.txt
   WINDOWS_X86_64_DEBUG_ARCHIVE_ARTIFACT: windows-x86_64-debug-archive
+
   WINDOWS_X86_32_ARTIFACT: windows-x86_32
   WINDOWS_X86_32_ARTIFACT_PATH: windows-x86_32.txt
   WINDOWS_X86_32_ARCHIVE_ARTIFACT: windows-x86_32-archive
+
   WINDOWS_X86_32_DEBUG_ARTIFACT: windows-x86_32-debug
   WINDOWS_X86_32_DEBUG_ARTIFACT_PATH: windows-x86_32-debug.txt
   WINDOWS_X86_32_DEBUG_ARCHIVE_ARTIFACT: windows-x86_32-debug-archive
+
   # Forced version (future versions might drop ARMv8.0 support ?)
   LLVM_MINGW_VERSION: "20261020"
   WINDOWS_ARM64_ARTIFACT: windows-arm64
   WINDOWS_ARM64_ARTIFACT_PATH: windows-arm64.txt
   WINDOWS_ARM64_ARCHIVE_ARTIFACT: windows-arm64-archive
+
   WINDOWS_ARM64_DEBUG_ARTIFACT: windows-arm64-debug
   WINDOWS_ARM64_DEBUG_ARTIFACT_PATH: windows-arm64-debug.txt
   WINDOWS_ARM64_DEBUG_ARCHIVE_ARTIFACT: windows-arm64-debug-archive
+
   LINUX_SDL2_X86_64_ARTIFACT: linux-sdl2-x86_64
   LINUX_SDL2_X86_64_ARTIFACT_PATH: linux-sdl2-x86_64.txt
   LINUX_SDL2_X86_64_ARCHIVE_ARTIFACT: linux-sdl2-x86_64-archive
+
   LINUX_SDL1_X86_64_ARTIFACT: linux-sdl1-x86_64
   LINUX_SDL1_X86_64_ARTIFACT_PATH: linux-sdl1-x86_64.txt
   LINUX_SDL1_X86_64_ARCHIVE_ARTIFACT: linux-sdl1-x86_64-archive
+
   LINUX_QT6_X86_64_ARTIFACT: linux-qt6-x86_64
   LINUX_QT6_X86_64_ARTIFACT_PATH: linux-qt6-x86_64.txt
   LINUX_QT6_X86_64_ARCHIVE_ARTIFACT: linux-qt6-x86_64-archive
+
   LINUX_QT6_ARM64_ARTIFACT: linux-qt6-arm64
   LINUX_QT6_ARM64_ARTIFACT_PATH: linux-qt6-arm64.txt
   LINUX_QT6_ARM64_ARCHIVE_ARTIFACT: linux-qt6-arm64-archive
+
 #    MACOS_X86_64_ARTIFACT: macos-x86_64
 #    MACOS_X86_64_ARTIFACT_PATH: macos-x86_64.txt
 #    MACOS_X86_64_ARCHIVE_ARTIFACT: macos-x86_64-archive
+
 #    MACOS_ARM64_ARTIFACT: macos-arm64
 #    MACOS_ARM64_ARTIFACT_PATH: macos-arm64.txt
 #    MACOS_ARM64_ARCHIVE_ARTIFACT: macos-arm64-archive
@@ -442,9 +454,50 @@ jobs:
           path: ${{ steps.create_linux_qt6_x86_64_archive.outputs.archive_file }}
           retention-days: 1
 
+  build_linux_qt6_arm64:
+    name: Build (Linux Qt6 ARM64)
+    runs-on: ubuntu-24.04-arm
+    container: debian:trixie
+    continue-on-error: true
+    defaults:
+      run:
+        shell: bash {0}
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get -y update
+          apt-get -y install meson ninja-build qt6-base-dev libsdl3-dev git zip
+      - name: Clone
+        uses: actions/checkout@v7
+      - name: Build
+        id: create_linux_qt6_arm64_archive
+        run: |
+          set -e
+          meson setup build-qt -Dfrontend=qt --buildtype=release
+          meson compile -C build-qt
+          archive_file="${{ env.LINUX_QT6_ARM64_ARTIFACT }}.zip"
+          echo "archive_file=${archive_file}" >> $GITHUB_OUTPUT
+          zip --junk-paths "${archive_file}" build-qt/fbneo src/license.txt fbahelpfilesrc/fbneo.chm whatsnew.html
+      - name: Create Archive Path
+        run: |
+          echo archive_path= '${{ steps.create_linux_qt6_arm64_archive.outputs.archive_file }}' > $LINUX_QT6_ARM64_ARTIFACT_PATH
+      - name: Upload Archive Path
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.LINUX_QT6_ARM64_ARTIFACT }}
+          path: ${{ env.LINUX_QT6_ARM64_ARTIFACT_PATH }}
+          retention-days: 1
+      - name: Upload Archive as Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.LINUX_QT6_ARM64_ARCHIVE_ARTIFACT }}
+          path: ${{ steps.create_linux_qt6_arm64_archive.outputs.archive_file }}
+          retention-days: 1
+
 #  build_macos_x86_64:
 #    name: Build (MacOS x86_64)
-#    runs-on: macos-13 # Required version for x86_64
+#    runs-on: macos-13
+#    # Required version for x86_64
 #    continue-on-error: true
 #    steps:
 #      - name: Clone
@@ -513,7 +566,8 @@ jobs:
 #          retention-days: 1
 
   release:
-    needs: [ create_release_body, build_windows_x86_64, build_windows_x86_64_debug, build_windows_x86_32, build_windows_x86_32_debug, build_windows_arm64, build_windows_arm64_debug, build_linux_sdl2_x86_64, build_linux_sdl1_x86_64, build_linux_qt6_x86_64 ] # , build_macos_x86_64, build_macos_arm64
+    needs: [ create_release_body, build_windows_x86_64, build_windows_x86_64_debug, build_windows_x86_32, build_windows_x86_32_debug, build_windows_arm64, build_windows_arm64_debug, build_linux_sdl2_x86_64, build_linux_sdl1_x86_64, build_linux_qt6_x86_64, build_linux_qt6_arm64 ]
+    # , build_macos_x86_64, build_macos_arm64
     name: Release
     runs-on: ubuntu-latest
     steps:
@@ -691,6 +745,24 @@ jobs:
         with:
           name: ${{ env.LINUX_QT6_X86_64_ARCHIVE_ARTIFACT }}
 
+      # Linux Qt6 ARM64
+      - name: Download Artifact (Linux Qt6 ARM64)
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.LINUX_QT6_ARM64_ARTIFACT }}
+      - name: Extract Archive Path (Linux Qt6 ARM64) and Store in Step Outputs
+        id: store_linux_qt6_arm64
+        continue-on-error: true
+        run: |
+          archive_path=`sed -E -n -e 's/archive_path= //p' $LINUX_QT6_ARM64_ARTIFACT_PATH`
+          echo "archive_path=$archive_path" >> $GITHUB_OUTPUT
+      - name: Download Artifact with Archive (Linux Qt6 ARM64)
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.LINUX_QT6_ARM64_ARCHIVE_ARTIFACT }}
+
 #      # MacOS x86_64
 #      - name: Download Artifact (MacOS x86_64)
 #        continue-on-error: true
@@ -744,4 +816,5 @@ jobs:
             ${{ steps.store_windows_x86_32.outputs.archive_path }} \
             ${{ steps.store_windows_x86_64_debug.outputs.archive_path }} \
             ${{ steps.store_windows_x86_32_debug.outputs.archive_path }} \
-            ${{ steps.store_linux_qt6_x86_64.outputs.archive_path }}
+            ${{ steps.store_linux_qt6_x86_64.outputs.archive_path }} \
+            ${{ steps.store_linux_qt6_arm64.outputs.archive_path }}
