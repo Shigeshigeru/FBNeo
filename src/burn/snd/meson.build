@@ -88,7 +88,21 @@ all_burn_sounds = {
     'ym3812': {'desc': 'Yamaha YM3812 core', 'sources': []},
     'ymf262': {'desc': 'Yamaha YMF262 core', 'sources': ['ymf262.cpp']},
     'ymf271': {'desc': 'Yamaha YMF271 core', 'sources': ['ymf271.cpp']},
-    'ymf278b': {'desc': 'Yamaha YMF278B core', 'sources': []},
+    'ymf278b': {
+        'desc': 'Yamaha YMF278B core',
+        'sources': [
+            'burn_ymfm.cpp',
+            'ymfm_adpcm.cpp',
+            'ymfm_misc.cpp',
+            'ymfm_opl.cpp',
+            'ymfm_opm.cpp',
+            'ymfm_opn.cpp',
+            'ymfm_opq.cpp',
+            'ymfm_opz.cpp',
+            'ymfm_pcm.cpp',
+            'ymfm_ssg.cpp',
+        ],
+    },
     'ymz280b': {'desc': 'Yamaha YMZ280B PCM', 'sources': ['ymz280b.cpp']},
     'ymz770': {'desc': 'Yamaha YMZ770 sound', 'sources': []},
     'zsg2': {'desc': 'Zoom ZSG-2 PCM', 'sources': ['zsg2.cpp']},
@@ -211,7 +225,7 @@ endif
 # Yamaha YMF278B
 # ---------------------------------------------------------------------------
 if snd_ymf278b_enable
-    burn_snd_sources += ['burn_ymf278b.cpp', 'ymf278b.c']
+    burn_snd_sources += 'burn_ymf278b.cpp'
 endif
 
 # ---------------------------------------------------------------------------
