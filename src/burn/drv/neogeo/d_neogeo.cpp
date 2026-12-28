@@ -31146,6 +31146,43 @@ struct BurnDriver BurnDrvSengoku2ltbb = {
 	0x1000,	304, 224, 4, 3
 };
 
+// Samurai Shodown V Perfect / Samurai Spirits Zero Perfect (Hack RC3b, Uncensored)
+// https://neo-source.com/index.php?topic=4386.0
+
+static struct BurnRomInfo samsh5pRomDesc[] = {
+	{ "samsh5p-p1.p1",	0x400000, 0x4d95ad9e, 1 | BRF_ESS | BRF_PRG },
+	{ "samsh5p-p2.p2",	0x400000, 0xb9c1203d, 1 | BRF_ESS | BRF_PRG },
+
+	{ "samsh5p-s1.s1",	0x020000, 0x5a11ae50, 2 | BRF_GRA },
+
+	{ "samsh5p-c1.c1",	0x800000, 0x82d1e54f, 3 | BRF_GRA },
+	{ "samsh5p-c2.c2",	0x800000, 0xf3969149, 3 | BRF_GRA },
+	{ "samsh5p-c3.c3",	0x800000, 0x48f45290, 3 | BRF_GRA },
+	{ "samsh5p-c4.c4",	0x800000, 0x2d9eebb0, 3 | BRF_GRA },
+	{ "samsh5p-c5.c5",	0x800000, 0x922d8bea, 3 | BRF_GRA },
+	{ "samsh5p-c6.c6",	0x800000, 0xe0744a02, 3 | BRF_GRA },
+	{ "samsh5p-c7.c7",	0x800000, 0x2a8fd532, 3 | BRF_GRA },
+	{ "samsh5p-c8.c8",	0x800000, 0xfc1daadb, 3 | BRF_GRA },
+
+	{ "samsh5p-m1.m1",	0x080000, 0x203d744e, 4 | BRF_ESS | BRF_PRG },
+
+	{ "samsh5p-v1.v1",	0x800000, 0x28d57d10, 5 | BRF_SND },
+	{ "samsh5p-v2.v2",	0x800000, 0x95fe7646, 5 | BRF_SND },
+};
+
+STDROMPICKEXT(samsh5p, samsh5p, neogeo)
+STD_ROM_FN(samsh5p)
+
+struct BurnDriver BurnDrvSamsh5p = {
+	"samsh5p", "samsh5sp", "neogeo", NULL, "2026",
+	"Samurai Shodown V Perfect / Samurai Spirits Zero Perfect (Hack RC3b, Uncensored)\0", NULL, "PaBLoNeKeN", "Neo Geo MVS",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO, GBF_VSFIGHT, FBF_SAMSHO,
+	NULL, samsh5pRomInfo, samsh5pRomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
+	NeoInit, NeoExit, NeoFrame, NeoRender, NeoScan, &NeoRecalcPalette,
+	0x1000,	304, 224, 4, 3
+};
+
 // -----------------------------------------------------------------------------
 // ACA NEOGEO Version and Extracts from the official release
 // -----------------------------------------------------------------------------
@@ -31337,42 +31374,6 @@ struct BurnDriver BurnDrvpreis2and = {
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO, GBF_HORSHOOT, 0,
 	NULL, preis2andRomInfo, preis2andRomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
 
-// Samurai Shodown V Perfect / Samurai Spirits Zero Perfect (Hack RC3b, Uncensored)
-// https://neo-source.com/index.php?topic=4386.0
-
-static struct BurnRomInfo samsh5pRomDesc[] = {
-	{ "samsh5p-p1.p1",	0x400000, 0x4d95ad9e, 1 | BRF_ESS | BRF_PRG },
-	{ "samsh5p-p2.p2",	0x400000, 0xb9c1203d, 1 | BRF_ESS | BRF_PRG },
-
-	{ "samsh5p-s1.s1",	0x020000, 0x5a11ae50, 2 | BRF_GRA },
-
-	{ "samsh5p-c1.c1",	0x800000, 0x82d1e54f, 3 | BRF_GRA },
-	{ "samsh5p-c2.c2",	0x800000, 0xf3969149, 3 | BRF_GRA },
-	{ "samsh5p-c3.c3",	0x800000, 0x48f45290, 3 | BRF_GRA },
-	{ "samsh5p-c4.c4",	0x800000, 0x2d9eebb0, 3 | BRF_GRA },
-	{ "samsh5p-c5.c5",	0x800000, 0x922d8bea, 3 | BRF_GRA },
-	{ "samsh5p-c6.c6",	0x800000, 0xe0744a02, 3 | BRF_GRA },
-	{ "samsh5p-c7.c7",	0x800000, 0x2a8fd532, 3 | BRF_GRA },
-	{ "samsh5p-c8.c8",	0x800000, 0xfc1daadb, 3 | BRF_GRA },
-
-	{ "samsh5p-m1.m1",	0x080000, 0x203d744e, 4 | BRF_ESS | BRF_PRG },
-
-	{ "samsh5p-v1.v1",	0x800000, 0x28d57d10, 5 | BRF_SND },
-	{ "samsh5p-v2.v2",	0x800000, 0x95fe7646, 5 | BRF_SND },
-};
-
-STDROMPICKEXT(samsh5p, samsh5p, neogeo)
-STD_ROM_FN(samsh5p)
-
-struct BurnDriver BurnDrvSamsh5p = {
-	"samsh5p", "samsh5sp", "neogeo", NULL, "2026",
-	"Samurai Shodown V Perfect / Samurai Spirits Zero Perfect (Hack RC3b, Uncensored)\0", NULL, "PaBLoNeKeN", "Neo Geo MVS",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO, GBF_VSFIGHT, FBF_SAMSHO,
-	NULL, samsh5pRomInfo, samsh5pRomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
-	NeoInit, NeoExit, NeoFrame, NeoRender, NeoScan, &NeoRecalcPalette,
-	0x1000,	304, 224, 4, 3
-};
 
 // The King of Fighters '99 - Millennium Battle
 /* Original Version - Encrypted GFX */ /* ACA NEOGEO VERSION */
