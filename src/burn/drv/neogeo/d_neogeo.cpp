@@ -31372,7 +31372,7 @@ struct BurnDriver BurnDrvpreis2and = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO, GBF_HORSHOOT, 0,
 	NULL, preis2andRomInfo, preis2andRomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
-
+};
 
 // The King of Fighters '99 - Millennium Battle
 /* Original Version - Encrypted GFX */ /* ACA NEOGEO VERSION */
