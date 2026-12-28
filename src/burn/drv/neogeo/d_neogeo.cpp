@@ -31065,7 +31065,6 @@ struct BurnDriver BurnDrvWrldrc32 = {
 	0x1000,	320, 224, 4, 3
 };
 
-
 // World Heroes Perfect R Deathmatch (Hack, v261220)
 // https://github.com/nic034/worldheroesperfectR
 
@@ -31114,38 +31113,6 @@ struct BurnDriver BurnDrvWhpdm = {
 };
 
 
-// Sengoku 2 / Sengoku Denshou 2 (Hack, Let there be blood v1.0.0)
-// https://boomchil.github.io/neo-geo-romhacks/
-
-static struct BurnRomInfo sengoku2ltbbRomDesc[] = {
-	{ "040-p1ltbb.p1",	0x100000, 0x1fe39149, 1 | BRF_ESS | BRF_PRG },
-
-	{ "040-s1ltbb.s1",	0x020000, 0x39350904, 2 | BRF_GRA },
-
-	{ "040-c1ltbb.c1",	0x200000, 0xde508daf, 3 | BRF_GRA },
-	{ "040-c2ltbb.c2",	0x200000, 0x109a30fe, 3 | BRF_GRA },
-	{ "040-c3ltbb.c3",	0x080000, 0x5d67647d, 3 | BRF_GRA },
-	{ "040-c4ltbb.c4",	0x080000, 0x20a69529, 3 | BRF_GRA },
-
-	{ "040-m1.m1",	0x020000, 0xd4de4bca, 4 | BRF_ESS | BRF_PRG },
-
-	{ "040-v1.v1",	0x200000, 0x71cb4b5d, 5 | BRF_SND },
-	{ "040-v2.v2",	0x100000, 0xc5cece01, 5 | BRF_SND },
-};
-
-STDROMPICKEXT(sengoku2ltbb, sengoku2ltbb, neogeo)
-STD_ROM_FN(sengoku2ltbb)
-
-struct BurnDriver BurnDrvSengoku2ltbb = {
-	"sengoku2ltbb", "sengoku2", "neogeo", NULL, "2026",
-	"Sengoku 2 / Sengoku Denshou 2 (Hack, Let there be blood v1.0.0)\0", NULL, "Boomchil", "Neo Geo MVS",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO | HARDWARE_SNK_SWAPC, GBF_SCRFIGHT, 0,
-	NULL, sengoku2ltbbRomInfo, sengoku2ltbbRomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
-	NeoInit, NeoExit, NeoFrame, NeoRender, NeoScan, &NeoRecalcPalette,
-	0x1000,	304, 224, 4, 3
-};
-
 // Samurai Shodown V Perfect / Samurai Spirits Zero Perfect (Hack RC3b, Uncensored)
 // https://neo-source.com/index.php?topic=4386.0
 
@@ -31179,6 +31146,38 @@ struct BurnDriver BurnDrvSamsh5p = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO, GBF_VSFIGHT, FBF_SAMSHO,
 	NULL, samsh5pRomInfo, samsh5pRomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
+	NeoInit, NeoExit, NeoFrame, NeoRender, NeoScan, &NeoRecalcPalette,
+	0x1000,	304, 224, 4, 3
+};
+
+// Sengoku 2 / Sengoku Denshou 2 (Hack, Let there be blood v1.0.0)
+// https://boomchil.github.io/neo-geo-romhacks/
+
+static struct BurnRomInfo sengoku2ltbbRomDesc[] = {
+	{ "040-p1ltbb.p1",	0x100000, 0x1fe39149, 1 | BRF_ESS | BRF_PRG },
+
+	{ "040-s1ltbb.s1",	0x020000, 0x39350904, 2 | BRF_GRA },
+
+	{ "040-c1ltbb.c1",	0x200000, 0xde508daf, 3 | BRF_GRA },
+	{ "040-c2ltbb.c2",	0x200000, 0x109a30fe, 3 | BRF_GRA },
+	{ "040-c3ltbb.c3",	0x080000, 0x5d67647d, 3 | BRF_GRA },
+	{ "040-c4ltbb.c4",	0x080000, 0x20a69529, 3 | BRF_GRA },
+
+	{ "040-m1.m1",	0x020000, 0xd4de4bca, 4 | BRF_ESS | BRF_PRG },
+
+	{ "040-v1.v1",	0x200000, 0x71cb4b5d, 5 | BRF_SND },
+	{ "040-v2.v2",	0x100000, 0xc5cece01, 5 | BRF_SND },
+};
+
+STDROMPICKEXT(sengoku2ltbb, sengoku2ltbb, neogeo)
+STD_ROM_FN(sengoku2ltbb)
+
+struct BurnDriver BurnDrvSengoku2ltbb = {
+	"sengoku2ltbb", "sengoku2", "neogeo", NULL, "2026",
+	"Sengoku 2 / Sengoku Denshou 2 (Hack, Let there be blood v1.0.0)\0", NULL, "Boomchil", "Neo Geo MVS",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO | HARDWARE_SNK_SWAPC, GBF_SCRFIGHT, 0,
+	NULL, sengoku2ltbbRomInfo, sengoku2ltbbRomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
 	NeoInit, NeoExit, NeoFrame, NeoRender, NeoScan, &NeoRecalcPalette,
 	0x1000,	304, 224, 4, 3
 };
@@ -32576,3 +32575,4 @@ struct BurnDriver BurnDrvTurfmastac = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE , 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO | HARDWARE_SNK_SWAPP, GBF_SPORTSMISC, 0,
 	NULL, turfmastacRomInfo, turfmastacRomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
+};
