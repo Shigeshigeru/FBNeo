@@ -31214,7 +31214,7 @@ struct BurnDriver BurnDrvPbobblean = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO, GBF_PUZZLE, 0,
 	NULL, pbobbleanRomInfo, pbobbleanRomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
-
+};
 
 // Strikers 1945 Plus
 /* ACA NEOGEO Version, Encrypted GFX Roms */ /* MVS ONLY RELEASE */
