@@ -66,6 +66,7 @@ static INT32 Poundfor = 0;
 static INT32 airduelm72 = 0;
 static INT32 m72_video_type = 0;
 static INT32 m72_video_mask = 0;
+static UINT8 m72_prio[512 * 512]; // video_mask 5: MAME-style tile/sprite priority buffer (1 = tile pixel hides sprites)
 static INT32 z80_nmi_enable = 0;
 static INT32 enable_z80_reset = 0; // only if z80 is not rom-based!
 static INT32 m72_irq_base = 0;
@@ -1964,6 +1965,14 @@ static void draw_layer(INT32 layer, INT32 forcelayer, INT32 type, INT32 start, I
 		case 4: transmask[1][2][0] = 0x00ff; transmask[1][2][1] = 0xff00; break;
 	}
 
+	// video_mask 5 = MAME m72_state::screen_update() behaviour (type 0 games only: bchopper, mrheli)
+	//   layer, group (attr & 0xc0) >> 6, { front draw mask, back draw mask, sprite-priority mask }
+	static const UINT16 mame_mask[2][4][3] = {
+		{ { 0xffff, 0x0001, 0xffff }, { 0x00ff, 0xff01, 0x00ff }, { 0x0001, 0xffff, 0x0001 }, { 0x0001, 0xffff, 0x0001 } }, // fg
+		{ { 0xffff, 0x0000, 0xffff }, { 0x00ff, 0xff00, 0x00ff }, { 0xffff, 0x0000, 0x0001 }, { 0x0001, 0xfffe, 0x0001 } }  // bg: group 2 is drawn entirely as back layer, but still hides sprites (pens 1-15)
+	};
+	INT32 mame_mode = (m72_video_mask == 5) && (type != 1 && type != 3);
+
 	INT32 scrolly = scroll[layer * 4 + 0] | (scroll[layer * 4 + 1] << 8);
 	INT32 scrollx = scroll[layer * 4 + 2] | (scroll[layer * 4 + 3] << 8);
 
@@ -1975,14 +1984,14 @@ static void draw_layer(INT32 layer, INT32 forcelayer, INT32 type, INT32 start, I
 	for (INT32 sy = start; sy < finish; sy++)
 	{
 		UINT16 *dest = pTransDraw + (sy * nScreenWidth);
-		//UINT8  *pri  = pPrioDraw + (sy * nScreenWidth);
+		UINT8  *pri  = m72_prio + (sy * nScreenWidth);
 
 		INT32 scrolly1 = (scrolly + sy) & 0x1ff;
 		INT32 romoff1 = (scrolly1 & 0x07) << 3;
 
 		for (INT32 sx = 0; sx < nScreenWidth + 8; sx+=8)
 		{
-			INT32 flipy, flipx, prio, scrollx1, offs;
+			INT32 flipy, flipx, prio, scrollx1, offs, group = 0;
 
 			if (majtitle_rowscroll_enable && type == 3 && layer == 1) {
 				scrollx1 = 256 + BURN_ENDIAN_SWAP_INT16(xscroll[scrolly1]) + sx + 64 + video_offsets[1];
@@ -2010,9 +2019,15 @@ static void draw_layer(INT32 layer, INT32 forcelayer, INT32 type, INT32 start, I
 				flipy = code & 0x8000;
 				flipx = code & 0x4000;
 				prio  = (color & 0x80) ? 2 : ((color & 0x40) ? 1 : 0);
+				group = (color & 0xc0) >> 6;
 			}
 
 			INT32 mask = transmask[layer][prio][forcelayer];
+			INT32 priomask = 0xffff;
+			if (mame_mode) {
+				mask = mame_mask[layer][group][forcelayer ? 1 : 0];
+				priomask = mame_mask[layer][group][2];
+			}
 
 			code &= codeand;
 			color = ((color & 0x000f) << 4) | 0x100;
@@ -2033,19 +2048,46 @@ static void draw_layer(INT32 layer, INT32 forcelayer, INT32 type, INT32 start, I
 					if (xx < 0 || xx >= nScreenWidth) continue;
 
 					INT32 pxl = rom[x ^ x_xor];
+					if (mame_mode && !forcelayer && !(priomask & (1 << pxl))) pri[xx] = 1; // front-layer pixel: sprites go behind it
 					if (mask & (1 << pxl)) continue;
 
 					dest[xx] = pxl | color;
-					//pri[xx] = prio;
 				}
 			}
 		}
 	}
 }
 
-static void draw_sprites()
+static void draw_sprite_tile_prio(INT32 code, INT32 sx, INT32 sy, INT32 flipx, INT32 flipy, INT32 color, INT32 start, INT32 finish)
+{
+	UINT8 *gfx = DrvGfxROM0 + code * 0x100;
+
+	for (INT32 y = 0; y < 16; y++)
+	{
+		INT32 yy = sy + y;
+		if (yy < start || yy >= finish || yy < 0 || yy >= nScreenHeight) continue;
+
+		UINT16 *dest = pTransDraw + yy * nScreenWidth;
+		UINT8  *pri  = m72_prio + yy * nScreenWidth;
+		UINT8  *row  = gfx + ((flipy ? (15 - y) : y) << 4);
+
+		for (INT32 x = 0; x < 16; x++)
+		{
+			INT32 xx = sx + x;
+			if (xx < 0 || xx >= nScreenWidth) continue;
+
+			INT32 pxl = row[flipx ? (15 - x) : x];
+			if (pxl == 0 || pri[xx]) continue;
+
+			dest[xx] = pxl + (color << 4);
+		}
+	}
+}
+
+static void draw_sprites(INT32 start, INT32 finish)
 {
 	UINT16 *sprram = (UINT16*)DrvSprBuf;
+	INT32 mame_mode = (m72_video_mask == 5) && (m72_video_type != 1 && m72_video_type != 3);
 
 	for (INT32 offs = 0; offs < 0x400/2;)
 	{
@@ -2090,6 +2132,11 @@ static void draw_sprites()
 				INT32 yy = sy + 16 * y;
 
 				if (xx < -15 || yy < -15 || xx >= nScreenWidth || yy >= nScreenHeight) continue;
+
+				if (mame_mode) {
+					draw_sprite_tile_prio(c, xx, yy, flipx, flipy, color, start, finish);
+					continue;
+				}
 
 				Draw16x16MaskTile(pTransDraw, c, xx, yy, flipx, flipy, color, 4, 0, 0, DrvGfxROM0);
 			}
@@ -2157,13 +2204,27 @@ static void dodrawline(INT32 start, INT32 finish)
 {
 	if (*video_disable || !pBurnDraw) return;
 
+	if (m72_video_mask == 5 && m72_video_type != 1 && m72_video_type != 3)
+	{
+		// MAME order: back layers, front layers (marking priority), then sprites where no front tile pixel exists
+		memset(m72_prio + start * nScreenWidth, 0, (finish - start) * nScreenWidth);
+
+		if (nBurnLayer & 1) draw_layer(1, 1, m72_video_type, start, finish);
+		if (nBurnLayer & 2) draw_layer(0, 1, m72_video_type, start, finish);
+		if (nBurnLayer & 4) draw_layer(1, 0, m72_video_type, start, finish);
+		if (nBurnLayer & 8) draw_layer(0, 0, m72_video_type, start, finish);
+
+		if (nSpriteEnable & 1) draw_sprites(start, finish);
+		return;
+	}
+
 	if (nBurnLayer & 1) draw_layer(1, 1, m72_video_type, start, finish);
 	if (nBurnLayer & 2) draw_layer(0, 1, m72_video_type, start, finish);
 
 	GenericTilesSetClip(0, -1, start, finish);
 	if (nSpriteEnable & 1) {
 		if (m72_video_type == 3) majtitle_draw_sprites();
-		draw_sprites();
+		draw_sprites(start, finish);
 	}
 	GenericTilesClearClip();
 
@@ -2998,7 +3059,7 @@ STD_ROM_FN(bchopper)
 
 static INT32 bchopperInit()
 {
-	return DrvInit(common_080000_0a0000, sound_ram_map, dbreedm72RomLoadCallback, Z80_FAKE_NMI, 0, 4);
+	return DrvInit(common_080000_0a0000, sound_ram_map, dbreedm72RomLoadCallback, Z80_FAKE_NMI, 0, 5);
 }
 
 struct BurnDriver BurnDrvBchopper = {
@@ -3060,7 +3121,7 @@ static INT32 bchoppeoInit()
 {
 	m72_install_protection(bchopper_code, mrheli_crc, bchopper_sample_offsets);
 
-	return DrvInit(common_080000_0a0000, sound_ram_map, dbreedm72RomLoadCallback, Z80_FAKE_NMI, 0, 4);
+	return DrvInit(common_080000_0a0000, sound_ram_map, dbreedm72RomLoadCallback, Z80_FAKE_NMI, 0, 5);
 }
 
 struct BurnDriver BurnDrvBchoppeo = {
@@ -3115,7 +3176,7 @@ STD_ROM_FN(mrheli)
 
 static INT32 mrheliInit()
 {
-	return DrvInit(common_080000_0a0000, sound_ram_map, dbreedm72RomLoadCallback, Z80_FAKE_NMI, 0, 4);
+	return DrvInit(common_080000_0a0000, sound_ram_map, dbreedm72RomLoadCallback, Z80_FAKE_NMI, 0, 5);
 }
 
 struct BurnDriver BurnDrvMrheli = {
@@ -3173,7 +3234,7 @@ static INT32 mrhelioInit()
 {
 	m72_install_protection(bchopper_code, mrheli_crc, bchopper_sample_offsets);
 
-	return DrvInit(common_080000_0a0000, sound_ram_map, dbreedm72RomLoadCallback, Z80_FAKE_NMI, 0, 4);
+	return DrvInit(common_080000_0a0000, sound_ram_map, dbreedm72RomLoadCallback, Z80_FAKE_NMI, 0, 5);
 }
 
 struct BurnDriver BurnDrvMrhelio = {
