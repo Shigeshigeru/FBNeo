@@ -31756,7 +31756,67 @@ struct BurnDriver BurnDrvBstars2c = {
 	0x1000, 304, 224, 4, 3
 };
 
-// Neo Drift Out - New Technology
+// Neo Drift Out - New Technology (Boosted) / 2 Button Version
+/* MVS ONLY RELEASE */
+
+static struct BurnRomInfo neodriftb2RomDesc[] = {
+	{ "213-p1b2.p1",  0x200000, 0x5bc184e7, 1 | BRF_ESS | BRF_PRG }, //  0 68K code			/ Hacked PROM
+
+	{ "213-s1.s1",    0x020000, 0xb76b61bc, 2 | BRF_GRA },           //  1 Text layer tiles / mask rom TC531000
+
+	{ "213-c1.c1",    0x400000, 0x3edc8bd3, 3 | BRF_GRA },           //  2 Sprite data		/ mask rom TC5316200
+	{ "213-c2.c2",    0x400000, 0x46ae5f16, 3 | BRF_GRA },           //  3 					/ mask rom TC5316200
+
+	{ "213-m1b.m1",   0x020000, 0xf81c3af0, 4 | BRF_ESS | BRF_PRG }, //  4 Z80 code			/ Hacked MROM
+
+	{ "213-v1.v1",    0x200000, 0xa421c076, 5 | BRF_SND },           //  5 Sound data		/ mask rom TC5332205
+	{ "213-v2.v2",    0x200000, 0x233c7dd9, 5 | BRF_SND },           //  6 					/ mask rom TC5332205
+};
+
+STDROMPICKEXT(neodriftb2, neodriftb2, neogeo)
+STD_ROM_FN(neodriftb2)
+
+struct BurnDriver BurnDrvNeodriftb2 = {
+	"neodriftb2", "neodrift" , "neogeo", NULL, "2026",
+	"Neo Drift Out - New Technology (boosted, 2 Button Version)\0", NULL, "Visco", "Neo Geo MVS",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO | HARDWARE_SNK_SWAPP, GBF_RACING, 0,
+	NULL, neodriftb2RomInfo, neodriftb2RomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
+	NeoInit, NeoExit, NeoFrame, NeoRender, NeoScan, &NeoRecalcPalette,
+	0x1000,	304, 224, 4, 3
+};
+
+// Neo Drift Out - New Technology (Boosted) / 3 Button Version
+/* MVS ONLY RELEASE */
+
+static struct BurnRomInfo neodriftb3RomDesc[] = {
+	{ "213-p1b3.p1",  0x200000, 0x930dc508, 1 | BRF_ESS | BRF_PRG }, //  0 68K code			/ Hacked PROM
+
+	{ "213-s1.s1",    0x020000, 0xb76b61bc, 2 | BRF_GRA },           //  1 Text layer tiles / mask rom TC531000
+
+	{ "213-c1.c1",    0x400000, 0x3edc8bd3, 3 | BRF_GRA },           //  2 Sprite data		/ mask rom TC5316200
+	{ "213-c2.c2",    0x400000, 0x46ae5f16, 3 | BRF_GRA },           //  3 					/ mask rom TC5316200
+
+	{ "213-m1b.m1",   0x020000, 0xf81c3af0, 4 | BRF_ESS | BRF_PRG }, //  4 Z80 code			/ Hacked MROM
+
+	{ "213-v1.v1",    0x200000, 0xa421c076, 5 | BRF_SND },           //  5 Sound data		/ mask rom TC5332205
+	{ "213-v2.v2",    0x200000, 0x233c7dd9, 5 | BRF_SND },           //  6 					/ mask rom TC5332205
+};
+
+STDROMPICKEXT(neodriftb3, neodriftb3, neogeo)
+STD_ROM_FN(neodriftb3)
+
+struct BurnDriver BurnDrvNeodriftb3 = {
+	"neodriftb3", "neodrift" , "neogeo", NULL, "2026",
+	"Neo Drift Out - New Technology (boosted, 3 Button Version)\0", NULL, "Visco", "Neo Geo MVS",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO | HARDWARE_SNK_SWAPP, GBF_RACING, 0,
+	NULL, neodriftb3RomInfo, neodriftb3RomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
+	NeoInit, NeoExit, NeoFrame, NeoRender, NeoScan, &NeoRecalcPalette,
+	0x1000,	304, 224, 4, 3
+};
+
+// Neo Drift Out - New Technology 
 /* MVS ONLY RELEASE / Visco Collection Censored Version */
 
 static struct BurnRomInfo neodrifcRomDesc[] = {
@@ -31782,6 +31842,66 @@ struct BurnDriver BurnDrvneodrifc = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO | HARDWARE_SNK_SWAPP, GBF_RACING, 0,
 	NULL, neodrifcRomInfo, neodrifcRomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
+	NeoInit, NeoExit, NeoFrame, NeoRender, NeoScan, &NeoRecalcPalette,
+	0x1000,	304, 224, 4, 3
+};
+
+// Neo Drift Out - New Technology (Boosted) / 2 Button Version
+/* MVS ONLY RELEASE / Visco Collection Censored Version */
+
+static struct BurnRomInfo neodrifcb2RomDesc[] = {
+	{ "213-p1b2.p1",  0x200000, 0x5bc184e7, 1 | BRF_ESS | BRF_PRG }, //  0 68K code			/ Hacked PROM
+
+	{ "213-s1.s1",    0x020000, 0xb76b61bc, 2 | BRF_GRA },           //  1 Text layer tiles / mask rom TC531000
+
+	{ "213-c1c.c1",   0x400000, 0x7e2013d0, 3 | BRF_GRA },           //  2 Sprite data		/ Visco Collection
+	{ "213-c2c.c2",   0x400000, 0x18fa5525, 3 | BRF_GRA },           //  3 					/ Visco Collection
+
+	{ "213-m1b.m1",   0x020000, 0xf81c3af0, 4 | BRF_ESS | BRF_PRG }, //  4 Z80 code			/ Hacked MROM
+
+	{ "213-v1.v1",    0x200000, 0xa421c076, 5 | BRF_SND },           //  5 Sound data		/ mask rom TC5332205
+	{ "213-v2.v2",    0x200000, 0x233c7dd9, 5 | BRF_SND },           //  6 					/ mask rom TC5332205
+};
+
+STDROMPICKEXT(neodrifcb2, neodrifcb2, neogeo)
+STD_ROM_FN(neodrifcb2)
+
+struct BurnDriver BurnDrvneodrifcb2 = {
+	"neodrifcb2", "neodrift", "neogeo", NULL, "2026",
+	"Neo Drift Out - New Technology (Boosred, 2B Ver, Visco Collection Censored Version)\0", NULL, "Visco", "Neo Geo MVS",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO | HARDWARE_SNK_SWAPP, GBF_RACING, 0,
+	NULL, neodrifcb2RomInfo, neodrifcb2RomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
+	NeoInit, NeoExit, NeoFrame, NeoRender, NeoScan, &NeoRecalcPalette,
+	0x1000,	304, 224, 4, 3
+};
+
+// Neo Drift Out - New Technology (Boosted) / 3 Button Version
+/* MVS ONLY RELEASE / Visco Collection Censored Version */
+
+static struct BurnRomInfo neodrifcb3RomDesc[] = {
+	{ "213-p1b3.p1",  0x200000, 0x930dc508, 1 | BRF_ESS | BRF_PRG }, //  0 68K code			/ Hacked PROM
+
+	{ "213-s1.s1",    0x020000, 0xb76b61bc, 2 | BRF_GRA },           //  1 Text layer tiles / mask rom TC531000
+
+	{ "213-c1c.c1",   0x400000, 0x7e2013d0, 3 | BRF_GRA },           //  2 Sprite data		/ Visco Collection
+	{ "213-c2c.c2",   0x400000, 0x18fa5525, 3 | BRF_GRA },           //  3 					/ Visco Collection
+
+	{ "213-m1b.m1",   0x020000, 0xf81c3af0, 4 | BRF_ESS | BRF_PRG }, //  4 Z80 code			/ Hacked MROM
+
+	{ "213-v1.v1",    0x200000, 0xa421c076, 5 | BRF_SND },           //  5 Sound data		/ mask rom TC5332205
+	{ "213-v2.v2",    0x200000, 0x233c7dd9, 5 | BRF_SND },           //  6 					/ mask rom TC5332205
+};
+
+STDROMPICKEXT(neodrifcb3, neodrifcb3, neogeo)
+STD_ROM_FN(neodrifcb3)
+
+struct BurnDriver BurnDrvneodrifcb3 = {
+	"neodrifcb3", "neodrift", "neogeo", NULL, "2026",
+	"Neo Drift Out - New Technology (Boosred, 3B Ver, Visco Collection Censored Version)\0", NULL, "Visco", "Neo Geo MVS",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO | HARDWARE_SNK_SWAPP, GBF_RACING, 0,
+	NULL, neodrifcb3RomInfo, neodrifcb3RomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
 	NeoInit, NeoExit, NeoFrame, NeoRender, NeoScan, &NeoRecalcPalette,
 	0x1000,	304, 224, 4, 3
 };
@@ -32377,6 +32497,51 @@ struct BurnDriver BurnDrvMaglordop = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO, GBF_PLATFORM | GBF_RUNGUN, 0,
 	NULL, maglordopRomInfo, maglordopRomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
+	NeoInit, NeoExit, NeoFrame, NeoRender, NeoScan, &NeoRecalcPalette,
+	0x1000,	320, 224, 4, 3
+};
+
+
+// Magician Lord (Perfect Version) Recreation, Based on Magician Lord (Returned OP Screen Version)
+
+/* This version has been further modified by Shigeru,
+   with permission from Siphon and alhumbra—thank you both for your kind consent!
+   For more details, please read this article: https://note.com/shigeshigeru/n/ne5924c7746f1
+   To create this set, you will need the original hack by Siphon.
+   Please refer to this article by alhumbra for instructions on how to create the original PROM files for Siphon's hack:
+   https://milkchoco.info/archives/8743
+   The original author of this hack is Siphon.
+   Please play in MVS mode.
+   It has barely been tested in AES mode. */
+
+static struct BurnRomInfo maglordpmRomDesc[] = {
+	{ "005-p1pm.p1",  0x080000, 0x8cceeef4, 1 | BRF_ESS | BRF_PRG }, //  0 68K code 		/ Perfect Version Recreation
+
+	{ "005-s1.s1",    0x020000, 0x1c5369a2, 2 | BRF_GRA },           //  1 Text layer tiles / MB831000
+
+	{ "005-c1.c1",    0x080000, 0x806aee34, 3 | BRF_GRA },           //  2 Sprite data 		/ MB834200
+	{ "005-c2.c2",    0x080000, 0x34aa9a86, 3 | BRF_GRA },           //  3 					/ MB834200
+	{ "005-c3.c3",    0x080000, 0xc4c2b926, 3 | BRF_GRA },           //  4 					/ MB834200
+	{ "005-c4.c4",    0x080000, 0x9c46dcf4, 3 | BRF_GRA },           //  5 					/ MB834200
+	{ "005-c5.c5",    0x080000, 0x69086dec, 3 | BRF_GRA },           //  6 					/ MB834200
+	{ "005-c6.c6",    0x080000, 0xab7ac142, 3 | BRF_GRA },           //  7 					/ MB834200
+
+	{ "005-m1.m1",    0x040000, 0x26259f0f, 4 | BRF_ESS | BRF_PRG }, //  8 Z80 code 		/ MB832000
+
+	{ "005-v11.v11",  0x080000, 0xcc0455fd, 5 | BRF_SND },           //  9 Sound data 		/ MB834000
+	{ "005-v21.v21",  0x080000, 0xf94ab5b7, 6 | BRF_SND },           // 10 					/ MB834000
+	{ "005-v22.v22",  0x080000, 0x232cfd04, 6 | BRF_SND },           // 11 					/ MB834000
+};
+
+STDROMPICKEXT(maglordpm, maglordpm, neogeo)
+STD_ROM_FN(maglordpm)
+
+struct BurnDriver BurnDrvMaglordpm = {
+	"maglordpm", "maglord", "neogeo", NULL, "2026",
+	"Magician Lord (Perfect Version) Recreation\0", NULL, "Alpha Denshi Co.", "Neo Geo MVS",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_PREFIX_CARTRIDGE | HARDWARE_SNK_NEOGEO, GBF_PLATFORM | GBF_RUNGUN, 0,
+	NULL, maglordpmRomInfo, maglordpmRomName, NULL, NULL, NULL, NULL, neogeoInputInfo, neogeoDIPInfo,
 	NeoInit, NeoExit, NeoFrame, NeoRender, NeoScan, &NeoRecalcPalette,
 	0x1000,	320, 224, 4, 3
 };
