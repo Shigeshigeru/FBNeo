@@ -32080,7 +32080,7 @@ static struct BurnRomInfo kof2k3msRomDesc[] = {
 	{ "271-p2c.p2",   0x400000, 0xfd568da9, 1 | BRF_ESS | BRF_PRG }, //  1
 	{ "271-p3c.p3",   0x100000, 0xaec5b4a9, 1 | BRF_ESS | BRF_PRG }, //  2
 
-	{ "271-s1m.128",  0x020000, 0xbdb5923a, 2 | BRF_GRA },           //  3 Text layer tiles	/ Modded
+	{ "271-s1m.128",  0x020000, 0x37af9109, 2 | BRF_GRA },           //  3 Text layer tiles	/ Modded
 
 	/* Encrypted */
 	{ "271-c1c.c1",   0x800000, 0xb1dc25d0, 3 | BRF_GRA },           //  4 Sprite data
